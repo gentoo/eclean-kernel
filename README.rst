@@ -50,13 +50,19 @@ The options read from config files will be parsed before actual command-line
 options, so the latter will override them.
 
 
-Fiding and mapping kernels
+Finding and mapping kernels
 --------------------------
 
 eclean-kernel supports two distinct /boot layouts: the bootloader spec
 layout (gummiboot / systemd-boot) and the legacy /boot layout.
 The former is used if ``/boot/MACHINE-ID`` or ``/boot/EFI/MACHINE-ID``
 are found, otherwise the latter is used.
+
+When multiple layouts are present, automatic detection only selects
+the first available layout. Consequently, kernels using other layouts
+may not be detected. In such cases, it is recommended to specify the
+desired layout manually using ``--layout`` (e.g. ``--layout=std``).
+This can also be configured in the eclean-kernel configuration file.
 
 The bootloader spec layout uses subdirectories of ``/boot/MACHINE-ID``
 named after kernel versions. It expects the kernel to be named
