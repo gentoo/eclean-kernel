@@ -256,6 +256,20 @@ class BlSpecLayoutTests(unittest.TestCase):
                   '1.2.6'),
                  ])
 
+    def test_find_empty_version_dir(self) -> None:
+        with self.create_layout() as td:
+            path = Path(td)
+            blspath = path / f"boot/{self.machine_id}"
+            (blspath / 'leftover').mkdir()
+
+            self.assertEqual(
+                [k for k in kernel_paths(
+                    BlSpecLayout(root=path).find_kernels())
+                 if k[0] == 'leftover'],
+                [('leftover',
+                  [EmptyDirectory(blspath / 'leftover')],
+                  None)])
+
     def test_exclude_misc(self) -> None:
         with self.create_layout() as td:
             path = Path(td)
