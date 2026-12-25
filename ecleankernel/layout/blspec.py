@@ -119,11 +119,12 @@ class BlSpecLayout(ModuleDirLayout):
                     continue
 
                 k = Kernel(ver, layout="bls")
+                kernels[(ver, "bls")] = k
 
                 for fn in os.listdir(dir_path):
                     if fn.startswith('.'):
                         continue
-                    kernels[(ver, "bls")] = self.append_kernel_files(
+                    self.append_kernel_files(
                         self.name_map.get(fn, KernelFileType.MISC),
                         dir_path / fn,
                         k, ver, module_dict, exclusions)
